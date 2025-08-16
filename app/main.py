@@ -4,7 +4,7 @@ from app.schemas import JokeTypeEnum, LanguageEnum
 from typing import Annotated
 import os
 from dotenv import load_dotenv
- 
+from pydantic import Field
 
 
 app = FastAPI(
@@ -19,9 +19,9 @@ load_dotenv()
 
 @app.get("/weather/{country}/{city}/{apikey}")
 async def get_weather(
-    country: Annotated[str, Path(description="Country to be searched.")],
-    city: Annotated[str, Path(description="City to be searched.")],
-    apikey: Annotated[str, Path(description="API key to be able to make the request.")],
+    country: Annotated[str,Field(max_length=50), Path(description="Country to be searched.")],
+    city: Annotated[str,Field(max_length=50), Path(description="City to be searched.")],
+    apikey: Annotated[str,Field(max_length=50), Path(description="API key to be able to make the request.")],
 ):
     """
     Fetch the current weather for a specific city and country using the OpenWeatherMap API.
